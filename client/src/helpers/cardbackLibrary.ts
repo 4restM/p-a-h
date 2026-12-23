@@ -16,6 +16,7 @@ import classicDotsBack from '../assets/Classic Dots.png';
 import treeBack from '../assets/tree-card-back.png';
 import littleTreeBack from '../assets/little-tree-card-back.png';
 import littleTreeProxiesBack from '../assets/little-tree-proxies-card-back.png';
+import offsetCheckBack from '../assets/offset-check-card-back.png';
 import { db } from '../db';
 
 export interface CardbackOption {
@@ -78,6 +79,13 @@ export const BUILTIN_CARDBACKS: CardbackOption[] = [
         imageUrl: littleTreeProxiesBack,
         source: 'builtin',
         hasBuiltInBleed: true,
+    },
+    {
+        id: 'cardback_builtin_offset_check',
+        name: 'Offset Check',
+        imageUrl: offsetCheckBack,
+        source: 'builtin',
+        hasBuiltInBleed: false,  // The four scales start at the trim edges.
     },
 ];
 

@@ -34,6 +34,15 @@ describe('Cardback Library', () => {
             expect(new Set(trees.map(cb => cb.imageUrl)).size).toBe(names.length);
             expect(trees.every(cb => cb.imageUrl && cb.hasBuiltInBleed)).toBe(true);
         });
+
+        it('keeps the offset scales at the trim edges when adding bleed', () => {
+            const gauge = BUILTIN_CARDBACKS.find(cb => cb.id === 'cardback_builtin_offset_check');
+            expect(gauge).toMatchObject({
+                name: 'Offset Check',
+                imageUrl: expect.stringContaining('offset-check-card-back.png'),
+                hasBuiltInBleed: false,
+            });
+        });
     });
 
     describe('getAllCardbacks', () => {
