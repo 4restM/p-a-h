@@ -13,6 +13,7 @@
 import cardBack from '../assets/cardBack.png';
 import proxxiedBack from '../assets/proxxied-card-back.png';
 import classicDotsBack from '../assets/Classic Dots.png';
+import treeBack from '../assets/tree-card-back.png';
 import { db } from '../db';
 
 export interface CardbackOption {
@@ -45,6 +46,13 @@ export const BUILTIN_CARDBACKS: CardbackOption[] = [
         id: 'cardback_builtin_classic_dots',
         name: 'Classic Dots',
         imageUrl: classicDotsBack,
+        source: 'builtin',
+        hasBuiltInBleed: true,  // Has 1/8" bleed built in
+    },
+    {
+        id: 'cardback_builtin_tree',
+        name: 'Tree',
+        imageUrl: treeBack,
         source: 'builtin',
         hasBuiltInBleed: true,  // Has 1/8" bleed built in
     },
