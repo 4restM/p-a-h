@@ -14,6 +14,8 @@ import cardBack from '../assets/cardBack.png';
 import proxxiedBack from '../assets/proxxied-card-back.png';
 import classicDotsBack from '../assets/Classic Dots.png';
 import treeBack from '../assets/tree-card-back.png';
+import littleTreeBack from '../assets/little-tree-card-back.png';
+import littleTreeProxiesBack from '../assets/little-tree-proxies-card-back.png';
 import { db } from '../db';
 
 export interface CardbackOption {
@@ -25,7 +27,7 @@ export interface CardbackOption {
 }
 
 /**
- * Built-in cardbacks from assets
+ * Built-in cardbacks in picker order.
  */
 export const BUILTIN_CARDBACKS: CardbackOption[] = [
     {
@@ -43,6 +45,13 @@ export const BUILTIN_CARDBACKS: CardbackOption[] = [
         hasBuiltInBleed: true,  // Has 1/8" bleed built in
     },
     {
+        id: 'cardback_builtin_blank',
+        name: 'Blank (No Back)',
+        imageUrl: '',  // No image - renders as plain white without cut guides
+        source: 'builtin',
+        hasBuiltInBleed: true,  // No guides needed
+    },
+    {
         id: 'cardback_builtin_classic_dots',
         name: 'Classic Dots',
         imageUrl: classicDotsBack,
@@ -57,11 +66,18 @@ export const BUILTIN_CARDBACKS: CardbackOption[] = [
         hasBuiltInBleed: true,  // Has 1/8" bleed built in
     },
     {
-        id: 'cardback_builtin_blank',
-        name: 'Blank (No Back)',
-        imageUrl: '',  // No image - renders as plain white without cut guides
+        id: 'cardback_builtin_little_tree',
+        name: 'Little Tree',
+        imageUrl: littleTreeBack,
         source: 'builtin',
-        hasBuiltInBleed: true,  // No guides needed
+        hasBuiltInBleed: true,
+    },
+    {
+        id: 'cardback_builtin_little_tree_proxies',
+        name: 'Little Tree Proxies',
+        imageUrl: littleTreeProxiesBack,
+        source: 'builtin',
+        hasBuiltInBleed: true,
     },
 ];
 
@@ -200,7 +216,7 @@ export async function getAllCardbacks(): Promise<CardbackOption[]> {
     });
 
     // Sort: builtins first in defined order, then user-uploaded alphabetically
-    const priorityOrder = ['cardback_builtin_mtg', 'cardback_builtin_proxxied', 'cardback_builtin_blank', 'cardback_builtin_classic_dots'];
+    const priorityOrder = BUILTIN_CARDBACKS.map(cardback => cardback.id);
     return cardbackOptions.sort((a, b) => {
         const aIndex = priorityOrder.indexOf(a.id);
         const bIndex = priorityOrder.indexOf(b.id);

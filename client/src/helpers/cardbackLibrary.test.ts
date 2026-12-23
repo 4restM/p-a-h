@@ -26,10 +26,18 @@ describe('Cardback Library', () => {
                 expect(cb.id.startsWith('cardback_builtin_')).toBe(true);
             }
         });
+
+        it('provides distinct, bleed-ready images for all three tree backs', () => {
+            const names = ['Tree', 'Little Tree', 'Little Tree Proxies'];
+            const trees = BUILTIN_CARDBACKS.filter(cb => names.includes(cb.name));
+            expect(trees.map(cb => cb.name)).toEqual(names);
+            expect(new Set(trees.map(cb => cb.imageUrl)).size).toBe(names.length);
+            expect(trees.every(cb => cb.imageUrl && cb.hasBuiltInBleed)).toBe(true);
+        });
     });
 
     describe('getAllCardbacks', () => {
-        it('should include built-in cardbacks', async () => {
+        it('lists all built-ins in picker order before uploaded backs', async () => {
             // Pre-add builtin cardbacks to database
             for (const cardback of BUILTIN_CARDBACKS) {
                 await db.cardbacks.add({
@@ -39,9 +47,17 @@ describe('Cardback Library', () => {
                 });
             }
 
+            await db.cardbacks.add({
+                id: 'cardback_uploaded_ace',
+                sourceUrl: 'uploaded://Ace.png',
+            });
+
             const cardbacks = await getAllCardbacks();
-            const builtinCardbacks = cardbacks.filter((c: CardbackOption) => c.source === 'builtin');
-            expect(builtinCardbacks.length).toBeGreaterThanOrEqual(1);
+            expect(cardbacks.map(cb => cb.id)).toEqual([
+                ...BUILTIN_CARDBACKS.map(cb => cb.id),
+                'cardback_uploaded_ace',
+            ]);
+            expect(cardbacks.slice(0, BUILTIN_CARDBACKS.length).every(cb => cb.source === 'builtin')).toBe(true);
         });
 
         it('should include uploaded cardbacks', async () => {
